@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real-Time Event Sync</title>
+    <meta name="description" content="Real-time event synchronization with live updates, login, and timestamp tracking." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+<div id="auth-page" class="page active">
+    <div class="auth-container">
+        <div class="auth-logo">
+            <div class="logo-icon">⚡</div>
+            <h1>EventSync</h1>
+            <p class="auth-subtitle">Real-time collaboration, beautifully synced</p>
+        </div>
+
+        <div class="tab-switcher">
+            <button id="tab-login" class="tab-btn active" onclick="switchTab('login')">Login</button>
+            <button id="tab-register" class="tab-btn" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="login-username">Username</label>
+                <input type="text" id="login-username" placeholder="Enter your username" required autocomplete="username" />
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password" />
+            </div>
+            <div id="login-error" class="error-msg"></div>
+            <button type="submit" class="submit-btn" id="login-btn">
+                <span>Sign In</span>
+                <span class="btn-arrow">→</span>
+            </button>
+        </form>
+
+        
+        <form id="register-form" style="display:none" onsubmit="handleRegister(event)">
+            <div class="form-group">
+                <label for="reg-username">Username</label>
+                <input type="text" id="reg-username" placeholder="Choose a username" required autocomplete="username" />
+            </div>
+            <div class="form-group">
+                <label for="reg-password">Password</label>
+                <input type="password" id="reg-password" placeholder="Choose a password" required autocomplete="new-password" />
+            </div>
+            <div id="register-error" class="error-msg"></div>
+            <div id="register-success" class="success-msg"></div>
+            <button type="submit" class="submit-btn" id="register-btn">
+                <span>Create Account</span>
+                <span class="btn-arrow">→</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+
+<div id="app-page" class="page">
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-left">
+            <div class="logo-small">⚡</div>
+            <h2>EventSync</h2>
+        </div>
+        <div class="header-center">
+            <div class="live-clock" id="live-clock">
+                <span class="clock-time" id="clock-time">--:--:--</span>
+                <span class="clock-date" id="clock-date">Loading...</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <div class="user-avatar" id="user-avatar">U</div>
+                <span class="user-name" id="user-display-name">User</span>
+            </div>
+            <button class="logout-btn" id="logout-btn" onclick="handleLogout()">
+                <span>Logout</span>
+                <span class="logout-icon">⏻</span>
+            </button>
+        </div>
+    </header>
+
+    
+    <div class="status-bar">
+        <div class="status-indicator">
+            <span class="pulse-dot" id="pulse-dot"></span>
+            <span id="connection-status">Connecting...</span>
+        </div>
+        <span class="event-count" id="event-count">0 events</span>
+    </div>
+
+    
+    <div class="input-area">
+        
+        <div class="input-context-bar">
+            <div class="sending-as">
+                <span class="sending-as-avatar" id="input-avatar">U</span>
+                <span>Sending as <strong id="input-username">...</strong></span>
+            </div>
+            <div class="event-time-preview">
+                <span class="time-icon">🕐</span>
+                <span id="event-time-preview">--:-- --</span>
+                <span class="date-preview" id="event-date-preview"></span>
+            </div>
+        </div>
+        <div class="input-wrapper">
+            <input
+                type="text"
+                id="message"
+                placeholder="Type your event message..."
+                autocomplete="off"
+            />
+            <button onclick="sendEvent()" class="send-btn" id="send-btn">
+                <span>Send</span>
+                <span>▶</span>
+            </button>
+        </div>
+        <button onclick="clearEvents()" class="clear-btn" id="clear-btn">🗑 Clear All</button>
+    </div>
+
+    <!-- Events Feed -->
+    <div class="events-wrapper">
+        <div class="events-header">
+            <h3>Live Events Feed</h3>
+            <span class="live-badge">● LIVE</span>
+        </div>
+        <ul id="events"></ul>
+        <div id="empty-state" class="empty-state">
+            <div class="empty-icon">📭</div>
+            <p>No events yet. Be the first to send one!</p>
+        </div>
+    </div>
+
+</div>
+
+<script src="http://localhost:3001/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
